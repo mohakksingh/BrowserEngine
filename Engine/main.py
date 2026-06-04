@@ -8,6 +8,9 @@ class Text:
     def __init__(self, data):
         self.data = data
 
+class Comment:
+    def __init__(self,data):
+        self.data=data
 
 class ElementData:
     def __init__(self, tag_name, attrs=None):
@@ -24,12 +27,19 @@ def elem(tag_name, attrs=None, children=None):
         ElementData(tag_name, attrs),
         children
     )
+    
+def comment(data):
+    return Node(Comment(data))
 
 def pretty_print(node,indent=0):
     spaces = " " * indent
     
     if isinstance(node.node_type,Text):
         print(spaces+ node.node_type.data)
+        return
+    
+    if isinstance(node.node_type,Comment):
+        print(spaces + f"<!--{node.node_type.data}-->")
         return
 
     print(spaces+ f"<{node.node_type.tag_name}>")
@@ -44,6 +54,8 @@ node = elem(
     "html",
     {},
     [
+        comment("This is a comment"),
+
         elem(
             "body",
             {},
@@ -54,8 +66,9 @@ node = elem(
                     [text("Hello World")]
                 )
             ]
-            )
+        )
     ]
 )
+
 
 pretty_print(node)
